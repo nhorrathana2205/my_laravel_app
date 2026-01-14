@@ -7,6 +7,6 @@
     <title>Document</title>
 </head>
 <body>
-    <h1>Hello World, Welcome to laravel</h1>
+    <h1>Hello From Laravel Cloud</h1>
 </body>
 </html>
