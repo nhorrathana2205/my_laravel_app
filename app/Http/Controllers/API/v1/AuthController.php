@@ -44,8 +44,6 @@ class AuthController extends Controller
                 'error' => $e->getMessage(),
             ], 500);
         }
-
-        
     }
 
     public function login(Request $request)
@@ -71,5 +69,20 @@ class AuthController extends Controller
         ]);
     }
 
-    
+    public function logout(Request $request){
+        try{
+            $user =Auth::user();//get current user request
+            $user->tokens()->delete();//delete all tokens of the user
+
+            return response()->json([
+                'message' => 'Logout successful',
+            ]);
+
+        }catch(\Exception $e){
+            return response()->json([
+                'message' => 'Logout failed',
+                'error' => $e->getMessage(),
+            ], 500);
+        }
+    }
 }

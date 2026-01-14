@@ -2,30 +2,20 @@
 
 use App\Http\Controllers\Api\v1\AuthController;
 use App\Http\Controllers\Api\v1\CourseController;
-use App\Http\Controllers\API\v1\TestApiController;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::post('register', [AuthController::class, 'register']);
+// Public routes
+Route::post('/register', [AuthController::class, 'register']);
+Route::post('/login', [AuthController::class, 'login']);
 
-Route::post('login', [AuthController::class, 'login']);
-
+// Protected routes
 Route::middleware('auth:sanctum')->group(function () {
 
-    //Create Courses
-    Route::post('course', [CourseController::class, 'store']);
+    Route::post('/course', [CourseController::class, 'store']);
+    Route::get('/courses', [CourseController::class, 'index']);
+    Route::get('/courses/{id}', [CourseController::class, 'show']);
+    Route::put('/courses/{id}', [CourseController::class, 'update']);
+    Route::delete('/courses/{id}', [CourseController::class, 'destroy']);
 
-    //Get Course by id
-    Route::get('courses/{id}', [CourseController::class, 'show']);
-
-    //Update Course
-    Route::put('courses/{id}', [CourseController::class, 'update']);
-
-    //Get Courses
-    Route::get('courses', [CourseController::class, 'index']);
-
-    //Route Delete Course
-    Route::delete('courses/{id}', [CourseController::class, 'destroy']);
+    Route::post('/logout', [AuthController::class, 'logout']);
 });
-
-
